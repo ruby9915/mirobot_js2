@@ -1,0 +1,316 @@
+.ollama-chat {
+  width: 100%;
+}
+
+.ollama-chat h1 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* 연결 테스트 섹션 */
+.test-section {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.test-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.test-btn:hover {
+  background: #45a049;
+}
+
+.status {
+  margin-top: 10px;
+  padding: 10px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  color: #333;
+}
+
+/* 모델 선택 */
+.model-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 12px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.model-label {
+  font-weight: bold;
+  color: #555;
+  white-space: nowrap;
+}
+
+.model-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.model-btn {
+  padding: 8px 16px;
+  border: 2px solid #ddd;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  transition: all 0.2s;
+  color: #666;
+}
+
+.model-btn:hover {
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.model-btn.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+/* 사고 과정 스타일 */
+.thinking-block {
+  margin: 8px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.thinking-block summary {
+  padding: 8px 12px;
+  background: #f3e5f5;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  color: #7b1fa2;
+}
+
+.thinking-block summary:hover {
+  background: #e1bee7;
+}
+
+.thinking-block pre {
+  padding: 12px;
+  margin: 0;
+  background: #fafafa;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 300px;
+  overflow-y: auto;
+  color: #555;
+}
+
+/* 실시간 사고 표시 */
+.streaming-area {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.thinking-live {
+  background: linear-gradient(135deg, #f3e5f5, #ede7f6);
+  border: 2px solid #ce93d8;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  animation: thinkPulse 2s infinite;
+}
+
+@keyframes thinkPulse {
+  0%, 100% { border-color: #ce93d8; }
+  50% { border-color: #7b1fa2; }
+}
+
+.thinking-header {
+  font-weight: bold;
+  color: #7b1fa2;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.thinking-dot::after {
+  content: '';
+  animation: dots 1.5s infinite;
+}
+
+@keyframes dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+}
+
+.thinking-content {
+  margin: 0;
+  padding: 10px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow-y: auto;
+  color: #555;
+}
+
+.streaming-response {
+  background: #f3e5f5;
+  border-radius: 8px;
+  padding: 12px;
+  margin-right: 20%;
+}
+
+/* 채팅 컨테이너 */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: #f9f9f9;
+}
+
+.message {
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  animation: fadeIn 0.3s;
+}
+
+.message.user {
+  background: #e3f2fd;
+  margin-left: 20%;
+}
+
+.message.assistant {
+  background: #f3e5f5;
+  margin-right: 20%;
+}
+
+.message.error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.message.loading {
+  background: #fff3e0;
+  font-style: italic;
+  text-align: center;
+}
+
+.message strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.message p {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* 입력 영역 */
+.input-container {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  background: white;
+  border-top: 2px solid #e0e0e0;
+}
+
+.input-container input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.input-container input:focus {
+  border-color: #667eea;
+}
+
+.input-container input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.send-btn {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: #5568d3;
+}
+
+.send-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* 애니메이션 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 스크롤바 스타일 */
+.messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.messages::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

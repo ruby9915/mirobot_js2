@@ -1,0 +1,57 @@
+============================================================
+  Mirobot-JS 프로젝트 새 노트북 설치 가이드
+  (이 내용을 AI 프롬프트에 그대로 붙여넣기 하세요)
+============================================================
+
+새 Windows 노트북에 아래 프로젝트를 세팅해야 합니다. 순서대로 전부 설치하고 실행 가능한 상태까지 만들어주세요.
+
+[1단계: 기본 도구 설치 확인]
+- Node.js (LTS 20 이상) 설치 여부 확인 → 없으면 https://nodejs.org 에서 설치 안내
+- Python 3.x 설치 여부 확인 → 없으면 https://www.python.org 에서 설치 안내
+- Git 설치 여부 확인 → 없으면 https://git-scm.com 에서 설치 안내
+
+[2단계: 프로젝트 클론]
+cd C:\
+git clone https://github.com/ruby9915/mirobot-js.git aitest
+cd aitest
+
+[3단계: 백엔드 서버 의존성 설치 (jstest2 폴더)]
+cd C:\aitest\jstest2
+npm install
+
+필요 패키지: express, cors, serialport, @serialport/parser-readline
+
+[4단계: 프론트엔드 의존성 설치 (my-app 폴더)]
+cd C:\aitest\my-app
+npm install
+
+필요 패키지: react, react-dom, react-scripts, web-vitals
+
+[5단계: Python SDK 설치 (WLKATA Mirobot SDK)]
+cd C:\aitest\jstest2\WLKATA-Python-SDK-wlkatapython-main
+pip install -e .
+
+필요 패키지: pyserial
+
+[6단계: Ollama 설치 (로컬 AI 서버)]
+- https://ollama.com 에서 Ollama 설치
+- 설치 후 터미널에서 모델 다운로드:
+ollama pull qwen3-vl:8b-thinking
+
+[7단계: 실행 (터미널 2개 필요)]
+- 터미널 1 - 백엔드: cd C:\aitest\jstest2 && node server.js  (포트 3001)
+- 터미널 2 - 프론트엔드: cd C:\aitest\my-app && npm start  (포트 3000)
+- Ollama는 설치 시 자동 실행됨 (포트 11434)
+
+[포트 사용 정리]
+localhost:3000   → React 프론트엔드
+localhost:3001   → Express 백엔드 (Mirobot API)
+localhost:11434  → Ollama LLM 서버
+COM3             → Mirobot 시리얼 (USB)
+COM8             → PixyCam 시리얼 (USB)
+
+[하드웨어 드라이버 (로봇 연결 시)]
+- Mirobot USB 드라이버 (CH340/CP2102) 설치 필요
+- PixyCam 사용 시 Pixy2 드라이버 필요
+
+각 단계를 실행하고 에러가 나면 해결해주세요.

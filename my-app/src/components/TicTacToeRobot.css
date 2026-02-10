@@ -1,0 +1,725 @@
+/* ===== 틱택토 로봇 (밝은 테마) ===== */
+.ttt-robot {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+}
+
+.ttt-robot h2 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+  color: #222;
+}
+
+.ttt-robot-desc {
+  text-align: center;
+  color: #777;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+/* 레이아웃: 좌우 분할 */
+.ttt-robot-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* ===== 왼쪽: 보드 영역 ===== */
+.ttt-robot-board-section {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 상태 메시지 */
+.ttt-robot-status {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #eef2f7;
+  color: #333;
+  border: 1px solid #d0d8e4;
+  margin-bottom: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ttt-robot-status.game-over {
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+  color: #2e7d32;
+  animation: statusPulse 1s ease-in-out infinite alternate;
+}
+
+.ttt-robot-status.thinking {
+  background: #f3e5f5;
+  border-color: #ce93d8;
+  color: #7b1fa2;
+  animation: statusPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes statusPulse {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+/* AI 코멘트 */
+.ttt-ai-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  border: 1px solid #ffcc80;
+  margin-bottom: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  animation: commentFadeIn 0.4s ease-out;
+}
+
+.ai-comment-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.ai-comment-text {
+  font-size: 0.9rem;
+  color: #e65100;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+@keyframes commentFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 보드 그리드 */
+.ttt-robot-board {
+  display: grid;
+  grid-template-columns: repeat(3, 90px);
+  grid-template-rows: repeat(3, 90px);
+  gap: 4px;
+  background: #bcc5d3;
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.ttt-robot-cell {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid #d0d8e4;
+  border-radius: 6px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #555;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.ttt-robot-cell.cell-clickable {
+  cursor: pointer;
+  border-color: #b0bec5;
+}
+
+.ttt-robot-cell.cell-clickable:hover {
+  background: #f0f4ff;
+  border-color: #7b9cd6;
+  transform: scale(1.03);
+}
+
+.ttt-robot-cell.cell-x .cell-value {
+  color: #1565c0;
+}
+
+.ttt-robot-cell.cell-o .cell-value {
+  color: #e65100;
+}
+
+.ttt-robot-cell.cell-win {
+  background: #e8f5e9 !important;
+  border-color: #4caf50 !important;
+  animation: winGlow 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes winGlow {
+  from { box-shadow: 0 0 4px #81c784; }
+  to { box-shadow: 0 0 14px #4caf50; }
+}
+
+.ttt-robot-cell.cell-robot-target {
+  border-color: #ff7043 !important;
+  box-shadow: 0 0 8px rgba(255, 112, 67, 0.4);
+}
+
+.cell-value {
+  font-size: 2.2rem;
+  z-index: 1;
+}
+
+.cell-position {
+  position: absolute;
+  bottom: 2px;
+  right: 5px;
+  font-size: 0.6rem;
+  color: #bbb;
+  font-weight: 400;
+}
+
+/* 게임 컨트롤 */
+.ttt-robot-game-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* 모델 선택 */
+.ttt-robot-model-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  width: 100%;
+  color: #555;
+}
+
+.ttt-robot-model-section select {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccd3dd;
+  background: #fff;
+  color: #333;
+  font-size: 0.8rem;
+}
+
+/* ===== 오른쪽: 컨트롤 영역 ===== */
+.ttt-robot-control-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 로봇 연결 */
+.ttt-robot-connection {
+  background: #f5f7fa;
+  border: 1px solid #dde3ec;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ttt-robot-connection h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.robot-conn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.robot-port-input {
+  width: 70px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccd3dd;
+  background: #fff;
+  color: #333;
+  font-size: 0.85rem;
+}
+
+.robot-indicator {
+  font-size: 1.1rem;
+}
+.robot-indicator.on { color: #43a047; }
+.robot-indicator.off { color: #bbb; }
+
+.robot-status-msg {
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: #eef2f7;
+  border-radius: 6px;
+  color: #555;
+}
+
+.robot-quick-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.move-delay-label {
+  font-size: 0.8rem;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.move-delay-input {
+  width: 60px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  border: 1px solid #ccd3dd;
+  background: #fff;
+  color: #333;
+  font-size: 0.8rem;
+}
+
+/* 이동 옵션 */
+.ttt-robot-options {
+  background: #f5f7fa;
+  border: 1px solid #dde3ec;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ttt-robot-options h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.robot-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 0;
+  color: #444;
+}
+
+.robot-option input[type="checkbox"] {
+  accent-color: #1976d2;
+}
+
+/* AI 파라미터 조절 */
+.ai-param-group {
+  margin-top: 8px;
+  padding: 8px 0 4px;
+  border-top: 1px solid #e8ecf1;
+}
+
+.ai-param-label {
+  display: block;
+  font-size: 0.82rem;
+  color: #444;
+  margin-bottom: 4px;
+}
+
+.ai-param-label strong {
+  color: #1565c0;
+  font-size: 0.95rem;
+}
+
+.ai-param-slider {
+  width: 100%;
+  accent-color: #1976d2;
+  margin-bottom: 2px;
+}
+
+.ai-param-hint {
+  display: block;
+  font-size: 0.72rem;
+  color: #999;
+}
+
+/* 위치 맵 */
+.ttt-robot-posmap {
+  background: #f5f7fa;
+  border: 1px solid #dde3ec;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ttt-robot-posmap h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.posmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.posmap-cell {
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #d0d8e4;
+  border-radius: 6px;
+  color: #666;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.posmap-cell:hover:not(:disabled) {
+  background: #e8eef8;
+  border-color: #5b9bf5;
+  color: #1565c0;
+}
+
+.posmap-cell.active {
+  background: #fff3e0;
+  border-color: #ff7043;
+  color: #e65100;
+}
+
+.posmap-cell:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* 이동 로그 */
+.ttt-robot-log {
+  background: #f5f7fa;
+  border: 1px solid #dde3ec;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ttt-robot-log h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.move-log-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.log-empty {
+  color: #aaa;
+  font-size: 0.8rem;
+  text-align: center;
+  padding: 12px;
+}
+
+.move-log-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #e8ecf1;
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.move-log-item.log-x {
+  border-left: 3px solid #1976d2;
+}
+
+.move-log-item.log-o {
+  border-left: 3px solid #e65100;
+}
+
+.log-turn {
+  background: #eef2f7;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  color: #888;
+  min-width: 20px;
+  text-align: center;
+}
+
+.log-player {
+  font-weight: 700;
+  font-size: 0.9rem;
+  width: 20px;
+  text-align: center;
+}
+.log-player.player-x { color: #1565c0; }
+.log-player.player-o { color: #e65100; }
+
+.log-comment {
+  width: 100%;
+  font-size: 0.75rem;
+  color: #e65100;
+  background: #fff8f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-top: 2px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.log-pos {
+  flex: 1;
+  color: #444;
+}
+
+.log-time {
+  color: #aaa;
+  font-size: 0.7rem;
+}
+
+/* 버튼 공통 */
+.ttt-robot-btn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #ccd3dd;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: #fff;
+  color: #444;
+}
+
+.ttt-robot-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.ttt-robot-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ttt-robot-btn.connect {
+  background: #43a047;
+  border-color: #388e3c;
+  color: #fff;
+}
+.ttt-robot-btn.connect:hover:not(:disabled) { background: #388e3c; }
+
+.ttt-robot-btn.disconnect {
+  background: #e53935;
+  border-color: #c62828;
+  color: #fff;
+}
+.ttt-robot-btn.disconnect:hover:not(:disabled) { background: #c62828; }
+
+.ttt-robot-btn.home {
+  background: #1976d2;
+  border-color: #1565c0;
+  color: #fff;
+}
+.ttt-robot-btn.home:hover:not(:disabled) { background: #1565c0; }
+
+.ttt-robot-btn.reset {
+  background: #7b1fa2;
+  border-color: #6a1b9a;
+  color: #fff;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+}
+.ttt-robot-btn.reset:hover:not(:disabled) { background: #6a1b9a; }
+
+/* 안내 */
+.ttt-robot-help {
+  margin-top: 20px;
+}
+
+.ttt-robot-help details {
+  background: #f5f7fa;
+  border: 1px solid #dde3ec;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.ttt-robot-help summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #555;
+}
+
+.ttt-robot-help ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.ttt-robot-help li {
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+
+/* 반응형 */
+@media (max-width: 700px) {
+  .ttt-robot-layout {
+    flex-direction: column;
+  }
+  .ttt-robot-board-section {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* ===== 카메라 모니터링 섹션 ===== */
+.ttt-robot-camera-toggle {
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.ttt-robot-btn.camera-toggle {
+  width: 100%;
+  background: #37474f;
+  border-color: #263238;
+  color: #fff;
+  font-size: 0.9rem;
+}
+.ttt-robot-btn.camera-toggle:hover:not(:disabled) { background: #263238; }
+.ttt-robot-btn.camera-toggle.active {
+  background: #0277bd;
+  border-color: #01579b;
+}
+
+.ttt-robot-camera-section {
+  background: #f5f7fa;
+  border: 1px solid #dde3ec;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.ttt-robot-camera-section h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #333;
+}
+
+.camera-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.camera-device-select {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccd3dd;
+  background: #fff;
+  color: #333;
+  font-size: 0.8rem;
+}
+
+.camera-video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #1a1a2e;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667;
+  font-size: 0.85rem;
+  background: #e8ecf2;
+  border-radius: 8px;
+}
+
+.camera-action-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.camera-action-row .ttt-robot-btn {
+  flex: 1;
+  font-size: 0.8rem;
+  padding: 6px 8px;
+}
+
+.camera-captured-preview {
+  margin-bottom: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #d0d8e4;
+}
+
+.camera-captured-img {
+  width: 100%;
+  display: block;
+}
+
+.camera-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.auto-interval-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #555;
+  padding-left: 24px;
+}
+
+.auto-interval-row input[type="range"] {
+  flex: 1;
+  accent-color: #1976d2;
+}
+
+.camera-analysis-log {
+  font-size: 0.82rem;
+  padding: 8px 10px;
+  background: #eef2f7;
+  border-radius: 6px;
+  border: 1px solid #d0d8e4;
+  color: #444;
+  word-break: break-word;
+}
+
+.auto-countdown {
+  font-size: 0.82rem;
+  color: #1976d2;
+  padding: 4px 0 0 24px;
+  font-weight: 600;
+}
+
+.countdown-num {
+  display: inline-block;
+  min-width: 20px;
+  text-align: center;
+  font-size: 1rem;
+  color: #e65100;
+  font-weight: 700;
+}
